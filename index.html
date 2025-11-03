@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>وبلاگ فایز</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ف</div>
+        <div>
+          <h1>وبلاگ <strong>فایز</strong></h1>
+          <p class="lead">وبلاگ ساده با قابلیت‌های پیشرفته</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" class="search" placeholder="جستجو در نوشته‌ها..." />
+        <button id="clearBtn" class="btn ghost">پاک کردن</button>
+        <button id="toggleTheme" class="btn">تغییر تم</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card">
+          <form id="postForm" class="add-post">
+            <input id="titleInput" type="text" placeholder="عنوان نوشته" required />
+            <textarea id="contentInput" placeholder="متن نوشته را اینجا بنویسید..." required></textarea>
+            <input id="tagsInput" type="text" placeholder="تگ‌ها (با ویرگول جدا کنید) — نمونه: تکنولوژی,آموزش" />
+            <label class="file-label">تصویر نوشته (اختیاری)
+              <input id="imageInput" type="file" accept="image/*" />
+            </label>
+            <div class="row">
+              <button type="submit" class="btn">ثبت نوشته</button>
+              <button id="fillSample" type="button" class="btn ghost">نمونه پر کن</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="postsList" class="posts" style="margin-top:14px"></div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>درباره فایز</h3>
+          <p class="lead">این پروژه شامل ذخیره محلی، ویرایش، تصویر برای نوشته‌ها، ارسال به سرور (نمونه) و تم دارک/لایت است.</p>
+          <hr>
+          <h4>راهنما</h4>
+          <ul>
+            <li>نوشته‌ها در localStorage ذخیره می‌شوند.</li>
+            <li>می‌توانید نوشته را ویرایش، حذف یا تصویر اضافه کنید.</li>
+            <li>برای ارسال به سرور از دکمهٔ «ارسال به سرور» در هر نوشته استفاده کنید (نمونه POST).</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> وبلاگ فایز — ساخته‌شده با ❤️
+    </footer>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <h3>ویرایش نوشته</h3>
+      <form id="editForm" class="add-post">
+        <input id="editTitle" type="text" placeholder="عنوان" required />
+        <textarea id="editContent" placeholder="متن" required></textarea>
+        <input id="editTags" type="text" placeholder="تگ‌ها"/>
+        <label class="file-label">تصویر جدید (اختیاری)
+          <input id="editImage" type="file" accept="image/*" />
+        </label>
+        <div class="row">
+          <button type="submit" class="btn">ذخیره تغییرات</button>
+          <button id="cancelEdit" type="button" class="btn ghost">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
